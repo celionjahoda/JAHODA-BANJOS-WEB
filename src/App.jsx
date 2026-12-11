@@ -117,11 +117,10 @@ function Footer() {
   )
 }
 
-function Shell({ eyebrow, title, lead, children }) {
+function Shell({ title, lead, children }) {
   return (
     <main>
       <section className="page-heading wrap">
-        <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         {lead && <p className="lead">{lead}</p>}
       </section>
@@ -130,10 +129,10 @@ function Shell({ eyebrow, title, lead, children }) {
   )
 }
 
-function SectionTitle({ eyebrow, title, link, to }) {
+function SectionTitle({ title, link, to }) {
   return (
     <div className="section-title" data-reveal="">
-      <div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div>
+      <h2>{title}</h2>
       {link && <Link className="text-link" to={to}>{link} <Arrow /></Link>}
     </div>
   )
@@ -143,13 +142,13 @@ function Home() {
   return (
     <main className="home-main">
       <section className="welcome wrap">
-        <h1>Vítejte na stránkách zakázkové výroby banj Jahoda.</h1>
+        <h1>Výroba banj Jahoda</h1>
         <ul className="welcome-services">
           {services.map((s, i) => <li key={s} style={{ '--i': i }}>{s}</li>)}
         </ul>
       </section>
       <section className="home-collections wrap">
-        <SectionTitle eyebrow="KOLEKCE" title="Banja" link="Všechna banja" to="/banja" />
+        <SectionTitle title="Banja" link="Všechna banja" to="/banja" />
         <CollectionGrid compact />
       </section>
     </main>
@@ -166,7 +165,6 @@ function CollectionGrid() {
             <span className="card-number">0{i + 1}</span>
           </Link>
           <div className="card-copy">
-            <p className="eyebrow">KOLEKCE 0{i + 1}</p>
             <h3><Link to={`/banja/${c.slug}`}>{c.name}</Link></h3>
             <p>{c.intro}</p>
             <Link className="text-link" to={`/banja/${c.slug}`}>Prohlédnout <Arrow /></Link>
@@ -179,7 +177,7 @@ function CollectionGrid() {
 
 function About() {
   return (
-    <Shell eyebrow="O MNĚ" title="Jaromír Jahoda" lead="Hudebník, řemeslník a člověk, kterého od roku 1985 provází zvuk banja.">
+    <Shell title="Jaromír Jahoda" lead="Hudebník, řemeslník a člověk, kterého od roku 1985 provází zvuk banja.">
       <section className="about wrap">
         <div className="portrait">
           <div data-reveal="clip"><Photo src={asset('images/o-mne/jaromir.jpg')} alt="Jaromír Jahoda s banjem" /></div>
@@ -200,7 +198,7 @@ function About() {
 
 function Collections() {
   return (
-    <Shell eyebrow="NÁSTROJE" title="Banja Jahoda" lead="Tři kolekce. Každá s vlastním charakterem, všechny s péčí o řemeslo a zvuk.">
+    <Shell title="Banja Jahoda" lead="Tři kolekce. Každá s vlastním charakterem, všechny s péčí o řemeslo a zvuk.">
       <section className="section wrap inner-section"><CollectionGrid /></section>
     </Shell>
   )
@@ -252,13 +250,13 @@ function Gallery({ images = [], title = 'Galerie' }) {
 
 function CollectionDetail({ collection }) {
   return (
-    <Shell eyebrow="KOLEKCE / JAHODA BANJOS" title={collection.name} lead={collection.intro}>
+    <Shell title={collection.name} lead={collection.intro}>
       <section className="detail wrap">
         <p className="detail-intro" data-reveal="">{collection.detail}</p>
-        <SectionTitle eyebrow="V OBRAZECH" title="Galerie" />
+        <SectionTitle title="Galerie" />
         <Gallery title={collection.name} />
         <div className="detail-columns">
-          <div data-reveal=""><p className="eyebrow">PŘÍBĚH KOLEKCE</p><h2>Zvuk, který vzniká<br />s péčí o každý detail.</h2></div>
+          <div data-reveal=""><h2>Zvuk, který vzniká<br />s péčí o každý detail.</h2></div>
           <p data-reveal="" style={delay(1)}>Další informace o této kolekci, použitých materiálech a možnostech provedení budou doplněny. Pro dotazy ohledně nástrojů mi napište nebo zavolejte.</p>
         </div>
         <div className="video-placeholder" data-reveal="">
@@ -272,11 +270,10 @@ function CollectionDetail({ collection }) {
   )
 }
 
-function EmptyState({ eyebrow, title, text, children }) {
+function EmptyState({ title, text, children }) {
   return (
     <div className="empty-state" data-reveal="">
       <span className="empty-mark"><BanjoArt /></span>
-      <p className="eyebrow">{eyebrow}</p>
       <h2>{title}</h2>
       <p>{text}</p>
       {children}
@@ -286,7 +283,7 @@ function EmptyState({ eyebrow, title, text, children }) {
 
 function Available() {
   return (
-    <Shell eyebrow="AKTUÁLNÍ NABÍDKA" title="Banja k dispozici" lead="Přehled nástrojů, které jsou právě k dispozici z dílny Jahoda Banjos.">
+    <Shell title="Banja k dispozici" lead="Přehled nástrojů, které jsou právě k dispozici z dílny Jahoda Banjos.">
       <section className="section wrap inner-section">
         {availableBanjos.length
           ? (
@@ -307,7 +304,7 @@ function Available() {
             </div>
           )
           : (
-            <EmptyState eyebrow="AKTUÁLNÍ NABÍDKA" title="Momentálně není žádné banjo k dispozici" text="Pokud máte zájem o nástroj z mé dílny, neváhejte mě kontaktovat.">
+            <EmptyState title="Momentálně není žádné banjo k dispozici" text="Pokud máte zájem o nástroj z mé dílny, neváhejte mě kontaktovat.">
               <Link to="/kontakt" className="button">Kontaktovat Jaromíra <Arrow /></Link>
             </EmptyState>
           )}
@@ -318,7 +315,7 @@ function Available() {
 
 function News() {
   return (
-    <Shell eyebrow="Z DÍLNY" title="Novinky" lead="Novinky a zprávy z dílny Jahoda Banjos.">
+    <Shell title="Novinky" lead="Novinky a zprávy z dílny Jahoda Banjos.">
       <section className="section wrap inner-section">
         {news.length
           ? (
@@ -327,7 +324,7 @@ function News() {
                 <article key={n.slug} className="news-card" data-reveal="" style={delay(i % 3)}>
                   <Link to={`/novinky/${n.slug}`}>
                     <div className="card-image"><Photo src={n.image} alt={n.title} /></div>
-                    <p className="eyebrow">{n.date}</p>
+                    <p className="news-date">{n.date}</p>
                     <h2>{n.title}</h2>
                     <p>{n.excerpt}</p>
                     <span className="text-link">Číst více <Arrow /></span>
@@ -336,7 +333,7 @@ function News() {
               ))}
             </div>
           )
-          : <EmptyState eyebrow="Z DÍLNY" title="Novinky brzy přibudou" text="Až bude z dílny něco nového, najdete to právě tady." />}
+          : <EmptyState title="Novinky brzy přibudou" text="Až bude z dílny něco nového, najdete to právě tady." />}
       </section>
     </Shell>
   )
@@ -344,15 +341,13 @@ function News() {
 
 function Contact() {
   return (
-    <Shell eyebrow="NAPIŠTE MI" title="Kontakt" lead="V případě zájmu o banjo z mé dílny mě neváhejte kontaktovat.">
+    <Shell title="Kontakt" lead="V případě zájmu o banjo z mé dílny mě neváhejte kontaktovat.">
       <section className="contact wrap">
         <div className="contact-main" data-reveal="">
-          <p className="eyebrow">JAROMÍR JAHODA</p>
           <a href="tel:+420603201392" className="contact-detail">+420 603 201 392 <Arrow /></a>
           <a href="mailto:jahod250@gmail.com" className="contact-detail">jahod250@gmail.com <Arrow /></a>
         </div>
         <div className="contact-social" data-reveal="" style={delay(1)}>
-          <p className="eyebrow">NAJDETE MĚ TAKÉ</p>
           {[['Facebook – Jahoda Banjos', '#'], ['Monogram', '#'], ['Nugget', '#']].map(([name, url]) => (
             <a key={name} href={url} onClick={e => e.preventDefault()}>{name}<Arrow /></a>
           ))}
@@ -364,7 +359,7 @@ function Contact() {
 
 function NotFound() {
   return (
-    <Shell eyebrow="404" title="Tudy cesta nevede" lead="Požadovanou stránku se nepodařilo najít.">
+    <Shell title="Tudy cesta nevede" lead="Požadovanou stránku se nepodařilo najít.">
       <section className="wrap section"><Link className="button" to="/">Zpět na úvod <Arrow /></Link></section>
     </Shell>
   )
@@ -413,13 +408,13 @@ function App() {
   } else if (path.startsWith('/novinky/')) {
     const n = news.find(item => `/novinky/${item.slug}` === path)
     page = n
-      ? <Shell eyebrow="NOVINKY" title={n.title} lead={n.date}><article className="wrap detail news-detail"><Photo src={n.image} alt={n.title} /><p>{n.content}</p></article></Shell>
+      ? <Shell title={n.title} lead={n.date}><article className="wrap detail news-detail"><Photo src={n.image} alt={n.title} /><p>{n.content}</p></article></Shell>
       : <NotFound />
   } else if (path.startsWith('/banja-k-dispozici/')) {
     const b = availableBanjos.find(item => `/banja-k-dispozici/${item.slug}` === path)
     page = b
       ? (
-        <Shell eyebrow="BANJA K DISPOZICI" title={b.name} lead={b.description}>
+        <Shell title={b.name} lead={b.description}>
           <section className="wrap detail">
             <Photo src={b.image} alt={b.name} />
             <Gallery images={b.gallery || []} title={b.name} />
