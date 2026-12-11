@@ -177,7 +177,7 @@ function CollectionGrid() {
 
 function About() {
   return (
-    <Shell title="Jaromír Jahoda" lead="Hudebník, řemeslník a člověk, kterého od roku 1985 provází zvuk banja.">
+    <Shell title="Jaromír Jahoda">
       <section className="about wrap">
         <div className="portrait">
           <div data-reveal="clip"><Photo src={asset('images/o-mne/jaromir.jpg')} alt="Jaromír Jahoda s banjem" /></div>
@@ -198,7 +198,7 @@ function About() {
 
 function Collections() {
   return (
-    <Shell title="Banja Jahoda" lead="Tři kolekce. Každá s vlastním charakterem, všechny s péčí o řemeslo a zvuk.">
+    <Shell title="Banja Jahoda">
       <section className="section wrap inner-section"><CollectionGrid /></section>
     </Shell>
   )

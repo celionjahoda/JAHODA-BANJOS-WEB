@@ -253,9 +253,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--cream); t
 .welcome h1 {
   max-width: 15em;
   margin: 0;
-  font-size: clamp(40px, 5.4vw, 74px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: clamp(60px, 9vw, 132px);
+  line-height: 1;
+  letter-spacing: -0.03em;
   animation: rise 1000ms var(--ease-out) 150ms both;
 }
 .welcome-services {
@@ -655,7 +655,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--cream); t
   .nav a[aria-current='page'] { color: var(--brass-bright); }
 
   .welcome { padding-block: 64px 56px; }
-  .welcome h1 { font-size: clamp(34px, 10vw, 44px); }
+  .welcome h1 { font-size: clamp(46px, 14vw, 64px); }
   .welcome-services { flex-direction: column; gap: 4px; margin-top: 26px; font-size: 10.5px; }
   .welcome-services li { padding: 2px 0; }
   .welcome-services li + li::before { display: none; }
