@@ -357,12 +357,20 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--cream); t
   border: 1px solid var(--line);
 }
 .card-image .photo { transition: transform 900ms var(--ease-out); }
-.card-number {
-  position: absolute;
-  top: 16px;
-  right: 18px;
-  font: italic 300 20px/1 var(--serif);
-  color: var(--brass);
+/* Photos rest a little darker and light up smoothly on hover (mouse only; on touch they stay bright) */
+@media (hover: hover) and (pointer: fine) {
+  .card-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 600ms ease;
+  }
+  .collection-card:hover .card-image::after,
+  .product-card:hover .card-image::after,
+  .news-card:hover .card-image::after { opacity: 0; }
 }
 .card-copy { padding: 26px 0 4px; }
 .card-copy h3 { margin: 0 0 10px; font-size: 38px; line-height: 1.05; letter-spacing: -0.015em; }

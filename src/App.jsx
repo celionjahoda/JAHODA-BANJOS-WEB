@@ -163,7 +163,6 @@ function CollectionGrid() {
         <article className="collection-card" key={c.slug} data-reveal="" style={delay(i)}>
           <Link to={`/banja/${c.slug}`} className="card-image" tabIndex={-1} aria-hidden="true">
             <Photo src={c.image} label={c.name.toUpperCase()} alt={`Banjo Jahoda – kolekce ${c.name}`} />
-            <span className="card-number">0{i + 1}</span>
           </Link>
           <div className="card-copy">
             <h3><Link to={`/banja/${c.slug}`}>{c.name}</Link></h3>
