@@ -3,9 +3,9 @@ import { availableBanjos } from './data/banjos.js'
 import { news } from './data/news.js'
 
 const collections = [
-  { slug: 'classic', name: 'Classic', intro: 'Tradiční pojetí pětistrunného banja s respektem k nástrojům, které definovaly jeho zvuk.', detail: 'Řemeslné zpracování, promyšlený setup a charakteristický hlas. Každý nástroj vzniká s péčí o detail a inspirací zlatou érou banja.' },
-  { slug: 'fragaria', name: 'Fragaria', intro: 'Osobitá kolekce banj Jahoda s vlastním charakterem a zvukem.', detail: 'Fragaria je prostor pro vlastní nápady a hledání zvuku. Více informací a fotografie kolekce budou brzy doplněny.' },
-  { slug: 'open-back', name: 'Open Back', intro: 'Otevřená konstrukce banja s přirozeným, přímým zvukem.', detail: 'Open back banja stavím pro hráče, kteří hledají otevřený a přirozený tón. Podrobnosti o jednotlivých nástrojích budou doplněny.' },
+  { slug: 'classic', name: 'Classic', image: '/images/classic/classic.jpg', intro: 'Tradiční pojetí pětistrunného banja s respektem k nástrojům, které definovaly jeho zvuk.', detail: 'Řemeslné zpracování, promyšlený setup a charakteristický hlas. Každý nástroj vzniká s péčí o detail a inspirací zlatou érou banja.' },
+  { slug: 'fragaria', name: 'Fragaria', image: '/images/fragaria/fragaria.jpg', intro: 'Osobitá kolekce banj Jahoda s vlastním charakterem a zvukem.', detail: 'Fragaria je prostor pro vlastní nápady a hledání zvuku. Více informací a fotografie kolekce budou brzy doplněny.' },
+  { slug: 'open-back', name: 'Open Back', image: '/images/open-back/open-back.jpg', intro: 'Otevřená konstrukce banja s přirozeným, přímým zvukem.', detail: 'Open back banja stavím pro hráče, kteří hledají otevřený a přirozený tón. Podrobnosti o jednotlivých nástrojích budou doplněny.' },
 ]
 const services = ['Výroba banj Jahoda', 'Setup', 'Opravy', 'Výroba banjových krků', 'Konverze prewar banj Gibson']
 const links = [['Úvod', '/'], ['O mně', '/o-mne'], ['Banja', '/banja'], ['Banja k dispozici', '/banja-k-dispozici'], ['Novinky', '/novinky'], ['Kontakt', '/kontakt']]
@@ -142,6 +142,7 @@ function Home() {
   return (
     <main className="home-main">
       <section className="welcome wrap">
+        <div className="welcome-bg" aria-hidden="true"><img src={asset('images/hero/hero.jpg')} alt="" /></div>
         <h1>Výroba banj Jahoda</h1>
         <ul className="welcome-services">
           {services.map((s, i) => <li key={s} style={{ '--i': i }}>{s}</li>)}
@@ -161,7 +162,7 @@ function CollectionGrid() {
       {collections.map((c, i) => (
         <article className="collection-card" key={c.slug} data-reveal="" style={delay(i)}>
           <Link to={`/banja/${c.slug}`} className="card-image" tabIndex={-1} aria-hidden="true">
-            <Photo label={c.name.toUpperCase()} />
+            <Photo src={c.image} label={c.name.toUpperCase()} alt={`Banjo Jahoda – kolekce ${c.name}`} />
             <span className="card-number">0{i + 1}</span>
           </Link>
           <div className="card-copy">
@@ -185,7 +186,7 @@ function About() {
         <div className="about-copy">
           <p data-reveal="">K banju jsem se dostal v roce 1985, když mi bylo 13 let. Ten zvuk mě učaroval, stal se mou vášní, a od té doby mě provází životem. Z počátku jsem hrál na přeladěné šestistrunné banjo, a přes různě podomácku vyrobená banja jsem se dostal až k první východoněmecké pětistrunné Musimě. Po ní následovala banja českých výrobců, a v roce 1996 jsem si koupil první banjo Gibson model Earl Scruggs. Poté následovala banja Gibson z předválečné éry. Ten zvuk a ta vůně jsou pro mě nezaměnitelné.</p>
           <p data-reveal="">Kdybyste se chtěli dočíst více o tom, jak jsem s banjem začínal, tak zde je do češtiny přeložený článek, který o tom vyšel v časopise Banjo Newsletter v roce 2021.</p>
-          <div data-reveal=""><a className="text-link" href="https://www.banjonews.com/" target="_blank" rel="noreferrer">Číst článek <Arrow /></a></div>
+          <div data-reveal=""><a className="text-link" href="https://banjonews.com/2021-09/jaromir_jahoda_the_monogram_story.html" target="_blank" rel="noreferrer">Číst článek <Arrow /></a></div>
           <p data-reveal="">V průběhu let jsem sbíral zkušenosti, zdokonaloval setup svých nástrojů, a když přišla má éra Gibson Prewar banj, začal jsem pronikat více do konstrukcí, materiálů a historie. Banja z té doby byla převážně tenorová, a pro muziku, které se věnuji, bylo potřeba je upravit na pětistrunná. Tak jsem se dostal ke konverzím banj. To obnášelo zásahy, které mi otevřely cestu k dalším vědomostem.</p>
           <p data-reveal="">Mým Guru je bezesporu Vláďa Ptáček, který mi pomohl a pomáhá strašně moc. Jak vědomostmi, tak praktickými věcmi.</p>
           <p data-reveal="">Všechny své zkušenosti, co jsem nasbíral, vkládám do svých nástrojů, a vše dělám tak, abych s nimi byl spokojený ve všech směrech, a bavilo mě na ně hrát. Mým vzorem jsou předválečná banja Gibson, kterých mi rukama prošlo již mnoho.</p>
@@ -324,7 +325,7 @@ function News() {
                 <article key={n.slug} className="news-card" data-reveal="" style={delay(i % 3)}>
                   <Link to={`/novinky/${n.slug}`}>
                     <div className="card-image"><Photo src={n.image} alt={n.title} /></div>
-                    <p className="news-date">{n.date}</p>
+                    {n.date && <p className="news-date">{n.date}</p>}
                     <h2>{n.title}</h2>
                     <p>{n.excerpt}</p>
                     <span className="text-link">Číst více <Arrow /></span>
